@@ -1,0 +1,1 @@
+"""PhysioMirror FastAPI backend package."""

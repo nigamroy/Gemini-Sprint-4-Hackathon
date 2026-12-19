@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base href="$FLUTTER_BASE_HREF">
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="PhysioMirror — Offline Home Physiotherapy Coach with 3D IMU-deskewed Pose Tracking & 12 KB WhatsApp Doctor Cards.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="PhysioMirror">
+  <link rel="icon" type="image/png" href="favicon.png"/>
+  <title>PhysioMirror — Offline Home Physiotherapy Coach</title>
+  <link rel="manifest" href="manifest.json">
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background-color: #FAF9F5;
+      color: #181817;
+      font-family: -apple-system, BlinkMacSystemFont, "Plus Jakarta Sans", "Segoe UI", sans-serif;
+    }
+
+    #pm-boot-splash {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      background-color: #FAF9F5;
+      transition: opacity 0.35s ease;
+    }
+
+    #pm-boot-splash.pm-hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .pm-ring-wrap {
+      position: relative;
+      width: 112px;
+      height: 112px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pm-halo {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: #E8F3EE;
+      animation: pmBreathe 2.2s ease-in-out infinite;
+    }
+
+    .pm-arc-svg {
+      position: absolute;
+      inset: 0;
+      width: 112px;
+      height: 112px;
+      animation: pmSpin 2.4s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+    }
+
+    .pm-emblem {
+      position: relative;
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: #11644D;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 20px rgba(17, 100, 77, 0.16);
+    }
+
+    .pm-wordmark {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.6px;
+      color: #181817;
+      margin: 0;
+    }
+
+    .pm-sub {
+      font-size: 13.5px;
+      color: #5E5B54;
+      margin: -10px 0 0 0;
+    }
+
+    @keyframes pmBreathe {
+      0%, 100% { transform: scale(0.94); opacity: 0.72; }
+      50% { transform: scale(1.06); opacity: 1; }
+    }
+
+    @keyframes pmSpin {
+      0% { transform: rotate(-30deg); }
+      50% { transform: rotate(150deg); }
+      100% { transform: rotate(330deg); }
+    }
+  </style>
+  <!-- Local RAM-only MediaPipe 3D Pose Landmarker Bridge (zero video saved or uploaded) -->
+  <script type="module" src="mediapipe_bridge.js"></script>
+</head>
+<body>
+  <div id="pm-boot-splash" aria-label="Loading PhysioMirror">
+    <div class="pm-ring-wrap">
+      <div class="pm-halo"></div>
+      <svg class="pm-arc-svg" viewBox="0 0 112 112" fill="none">
+        <circle cx="56" cy="56" r="50" stroke="#E5E0D5" stroke-width="2" />
+        <path d="M56 6 A50 50 0 0 1 106 56" stroke="#11644D" stroke-width="3.5" stroke-linecap="round" />
+      </svg>
+      <div class="pm-emblem">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+          <circle cx="12" cy="5.5" r="2.2" fill="#FFFFFF" />
+          <path d="M7.5 11.2C9 9.7 10.6 9 12 9C13.4 9 15 9.7 16.5 11.2L19 10.2" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" />
+          <path d="M12 9.5V15.5M12 15.5L8.5 19.5M12 15.5L16.2 18.8" stroke="#74E3B4" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </div>
+    </div>
+    <h1 class="pm-wordmark">PhysioMirror</h1>
+    <p class="pm-sub">Offline 3D Home Physiotherapy Coach</p>
+  </div>
+
+  <script>
+    (function () {
+      function hideBootSplash() {
+        var el = document.getElementById('pm-boot-splash');
+        if (!el) return;
+        el.classList.add('pm-hidden');
+        setTimeout(function () {
+          if (el && el.parentNode) el.parentNode.removeChild(el);
+        }, 400);
+      }
+      window.addEventListener('flutter-first-frame', hideBootSplash, { once: true });
+      setTimeout(hideBootSplash, 6000);
+    })();
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>

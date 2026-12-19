@@ -1,0 +1,38 @@
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+*.key
+*.pem
+google-services.json
+GoogleService-Info.plist
+
+# Neon local link
+.neon
+
+# Python / FastAPI / uv
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+*.db
+*.sqlite
+*.sqlite3
+
+# Flutter / Dart
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+app/build/
+app/.metadata
+app/ios/Pods/
+app/macos/Pods/
+
+# OS & Editors
+.DS_Store
+.idea/
+.vscode/
+*.swp
