@@ -12,10 +12,11 @@
 [![Privacy](https://img.shields.io/badge/Privacy-100%25%20Zero--Video%20RAM--Only-11644D)](.agents/rules/02-privacy-and-zero-video.md)
 [![Languages](https://img.shields.io/badge/Voice%20%26%20UI-EN%20%7C%20हिं%20%7C%20தமி%20%7C%20తెలు%20%7C%20ಕನ್ನ-C84B24)](app/lib/core/i18n/)
 [![Tests](https://img.shields.io/badge/Automated%20Tests-48%2F48%20Passing-11644D)](#9-verification--automated-test-matrix)
+[![Pitch Deck](https://img.shields.io/badge/Pitch%20Deck-View%20PDF-C84B24)](docs/PhysioMirror-Pitch-Deck.pdf)
 
 **Prop your phone on the bedroom floor. Follow Coach Mira in your mother tongue. Send your doctor a `≤12 KB` WhatsApp report — with zero video ever recorded or uploaded.**
 
-[Why PhysioMirror](#1-the-problem--core-intuition) · [System Architecture](#2-system-architecture) · [How It Works](#3-how-physiomirror-works) · [Mathematical Foundations](#4-mathematical-foundations--biomechanics-engine) · [6 Clinical Protocols](#5-the-6-locked-orthopedic-protocols) · [Voice & Privacy](#6-calm-5-language-voice-coaching--zero-video-privacy) · [Quickstart](#10-evaluator-quickstart-2-minutes)
+[Pitch Deck (PDF)](docs/PhysioMirror-Pitch-Deck.pdf) · [Why PhysioMirror](#1-the-problem--core-intuition) · [System Architecture](#2-system-architecture) · [How It Works](#3-how-physiomirror-works) · [Mathematical Foundations](#4-mathematical-foundations--biomechanics-engine) · [6 Clinical Protocols](#5-the-6-locked-orthopedic-protocols) · [Voice & Privacy](#6-calm-5-language-voice-coaching--zero-video-privacy) · [Quickstart](#10-evaluator-quickstart-2-minutes)
 
 </div>
 
@@ -342,7 +343,9 @@ cd app && flutter test
 ├── README.md                          # Architecture, mathematics, intuition & quickstart
 ├── AGENTS.md                          # Master AI governance & anti-hallucination constitution
 ├── .agents/rules/                     # Clinical safety, zero-video privacy, elder UX & stack rules
-├── docs/SPEC_LOCK.md                  # Single-source-of-truth clinical contracts & 5-lang matrix
+├── docs/
+│   ├── PhysioMirror-Pitch-Deck.pdf    # Official Hackathon pitch deck & visual product walkthrough
+│   └── SPEC_LOCK.md                   # Single-source-of-truth clinical contracts & 5-lang matrix
 ├── app/
 │   ├── assets/characters/             # 7 bespoke 2D Coach Mira illustrations (all 6 protocols)
 │   ├── lib/
