@@ -12,11 +12,62 @@
 [![Privacy](https://img.shields.io/badge/Privacy-100%25%20Zero--Video%20RAM--Only-11644D)](.agents/rules/02-privacy-and-zero-video.md)
 [![Languages](https://img.shields.io/badge/Voice%20%26%20UI-EN%20%7C%20हिं%20%7C%20தமி%20%7C%20తెలు%20%7C%20ಕನ್ನ-C84B24)](app/lib/core/i18n/)
 [![Tests](https://img.shields.io/badge/Automated%20Tests-48%2F48%20Passing-11644D)](#9-verification--automated-test-matrix)
-[![Pitch Deck](https://img.shields.io/badge/Pitch%20Deck-View%20PDF-C84B24)](docs/PhysioMirror-Pitch-Deck.pdf)
+[![Pitch Deck](https://img.shields.io/badge/Pitch%20Deck-9%20Slides%20Inline-C84B24)](#pitch-deck-presentation)
 
 **Prop your phone on the bedroom floor. Follow Coach Mira in your mother tongue. Send your doctor a `≤12 KB` WhatsApp report — with zero video ever recorded or uploaded.**
 
-[Pitch Deck (PDF)](docs/PhysioMirror-Pitch-Deck.pdf) · [Why PhysioMirror](#1-the-problem--core-intuition) · [System Architecture](#2-system-architecture) · [How It Works](#3-how-physiomirror-works) · [Mathematical Foundations](#4-mathematical-foundations--biomechanics-engine) · [6 Clinical Protocols](#5-the-6-locked-orthopedic-protocols) · [Voice & Privacy](#6-calm-5-language-voice-coaching--zero-video-privacy) · [Quickstart](#10-evaluator-quickstart-2-minutes)
+[Pitch Deck Presentation](#pitch-deck-presentation) · [Why PhysioMirror](#1-the-problem--core-intuition) · [System Architecture](#2-system-architecture) · [How It Works](#3-how-physiomirror-works) · [Mathematical Foundations](#4-mathematical-foundations--biomechanics-engine) · [6 Clinical Protocols](#5-the-6-locked-orthopedic-protocols) · [Voice & Privacy](#6-calm-5-language-voice-coaching--zero-video-privacy) · [Quickstart](#10-evaluator-quickstart-2-minutes)
+
+</div>
+
+---
+
+## Pitch Deck Presentation
+
+<div align="center">
+
+### Slide 01 / 09 — PhysioMirror: Floor-Propped Offline Home Physiotherapy Coach
+<img src="docs/slides/slide-1.png" width="100%" alt="Slide 1: PhysioMirror Overview & Floor-Propped Gravity Calibration" />
+
+<br/>
+
+### Slide 02 / 09 — The Problem: Why Home Physiotherapy Fails
+<img src="docs/slides/slide-2.png" width="100%" alt="Slide 2: Why Home Physiotherapy Fails" />
+
+<br/>
+
+### Slide 03 / 09 — Landscape Comparison: Built for Everyday Indian Households
+<img src="docs/slides/slide-3.png" width="100%" alt="Slide 3: Landscape Comparison" />
+
+<br/>
+
+### Slide 04 / 09 — How PhysioMirror Works in Three Simple Steps
+<img src="docs/slides/slide-4.png" width="100%" alt="Slide 4: Patient Experience Flow" />
+
+<br/>
+
+### Slide 05 / 09 — Three Technical Breakthroughs (IMU 3D Deskew, Deterministic FSM, Loose-Clothing Guard)
+<img src="docs/slides/slide-5.png" width="100%" alt="Slide 5: Core Technical Innovation" />
+
+<br/>
+
+### Slide 06 / 09 — Inside the Product: Patient Floor HUD & 12 KB WhatsApp Doctor Card
+<img src="docs/slides/slide-6.png" width="100%" alt="Slide 6: Patient UX & Clinician Output" />
+
+<br/>
+
+### Slide 07 / 09 — Google On-Device AI & System Architecture
+<img src="docs/slides/slide-7.png" width="100%" alt="Slide 7: Google Technology Architecture" />
+
+<br/>
+
+### Slide 08 / 09 — Clinical Scope, Safety Guardrails & India-Scale Impact
+<img src="docs/slides/slide-8.png" width="100%" alt="Slide 8: 6 Clinical Protocols, Safety & Impact" />
+
+<br/>
+
+### Slide 09 / 09 — Engineering Progress & Sprint Verification Roadmap
+<img src="docs/slides/slide-9.png" width="100%" alt="Slide 9: Engineering Progress & Roadmap" />
 
 </div>
 
@@ -344,7 +395,7 @@ cd app && flutter test
 ├── AGENTS.md                          # Master AI governance & anti-hallucination constitution
 ├── .agents/rules/                     # Clinical safety, zero-video privacy, elder UX & stack rules
 ├── docs/
-│   ├── PhysioMirror-Pitch-Deck.pdf    # Official Hackathon pitch deck & visual product walkthrough
+│   ├── slides/                        # 9-slide visual Pitch Deck embedded inline in README.md
 │   └── SPEC_LOCK.md                   # Single-source-of-truth clinical contracts & 5-lang matrix
 ├── app/
 │   ├── assets/characters/             # 7 bespoke 2D Coach Mira illustrations (all 6 protocols)
