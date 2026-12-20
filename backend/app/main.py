@@ -10,9 +10,12 @@ from __future__ import annotations
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 import json
+import os
+from pathlib import Path
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
 from app.config import (
@@ -227,6 +230,20 @@ def create_app() -> FastAPI:
             gemini_configured=bool((current_settings.gemini_api_key or "").strip()),
             gemini_model=GEMINI_MODEL_ID,
         )
+
+    # Optional unified web hosting (Google Cloud Run single-service deployment):
+    # When STATIC_WEB_DIR points to a built Flutter Web directory containing index.html,
+    # mount it at `/` AFTER all `/api/v1/*` and `/health` routes so one HTTPS URL serves
+    # both the frontend and backend with zero CORS issues.
+    static_web_env = (os.getenv("STATIC_WEB_DIR") or "").strip()
+    if static_web_env:
+        static_web_path = Path(static_web_env)
+        if static_web_path.is_dir() and (static_web_path / "index.html").is_file():
+            application.mount(
+                "/",
+                StaticFiles(directory=str(static_web_path), html=True),
+                name="flutter_web",
+            )
 
     return application
 

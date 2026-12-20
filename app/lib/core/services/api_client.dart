@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 
 import '../i18n/clinical_cues.dart';
@@ -13,12 +14,29 @@ class PhysioApiClient {
   PhysioApiClient({
     String? baseUrl,
     http.Client? httpClient,
-  })  : baseUrl = baseUrl ??
-            const String.fromEnvironment(
-              'API_BASE_URL',
-              defaultValue: 'http://127.0.0.1:8000',
-            ),
+  })  : baseUrl = baseUrl ?? resolveDefaultBaseUrl(),
         _client = httpClient ?? http.Client();
+
+  /// Resolves API base URL automatically:
+  /// - Honors explicit `--dart-define=API_BASE_URL=...` if provided.
+  /// - On Flutter Web hosted on HTTPS/Cloud Run (or unified single-origin port),
+  ///   uses relative same-origin paths (`''`) for zero-CORS, HTTPS-safe requests.
+  /// - On local split dev (`127.0.0.1:8088` -> `127.0.0.1:8000`), points to `:8000`.
+  static String resolveDefaultBaseUrl() {
+    const envUrl = String.fromEnvironment('API_BASE_URL', defaultValue: '__AUTO__');
+    if (envUrl != '__AUTO__') {
+      return envUrl.endsWith('/') ? envUrl.substring(0, envUrl.length - 1) : envUrl;
+    }
+    if (kIsWeb) {
+      final host = Uri.base.host.toLowerCase();
+      final port = Uri.base.port;
+      final isLocal = host == 'localhost' || host == '127.0.0.1';
+      if (!isLocal || port == 8000 || port == 8080) {
+        return '';
+      }
+    }
+    return 'http://127.0.0.1:8000';
+  }
 
   final String baseUrl;
   final http.Client _client;

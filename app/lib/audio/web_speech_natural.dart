@@ -4,6 +4,8 @@ import 'dart:js_interop_unsafe';
 
 import 'package:web/web.dart' as web;
 
+import '../core/services/api_client.dart';
+
 /// Natural, flowing Web Speech synthesizer for Chrome/Safari/Edge.
 /// Primary tier: plays cached studio-grade neural Indian female voices
 /// (en-IN-NeerjaNeural, hi-IN-SwaraNeural, ta-IN-PallaviNeural,
@@ -15,10 +17,7 @@ class NaturalWebSpeech {
     _warmUpVoices();
   }
 
-  static const String _apiBaseUrl = String.fromEnvironment(
-    'API_BASE_URL',
-    defaultValue: 'http://127.0.0.1:8000',
-  );
+  static String get _apiBaseUrl => PhysioApiClient.resolveDefaultBaseUrl();
 
   List<web.SpeechSynthesisVoice> _cachedVoices = const [];
   Timer? _speakTimer;

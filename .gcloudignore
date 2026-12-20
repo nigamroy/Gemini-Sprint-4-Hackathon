@@ -1,0 +1,27 @@
+# Lean Cloud Build upload filter for `gcloud run deploy --source .`
+.git/
+.gitignore
+.agents/
+docs/
+README.md
+AGENTS.md
+
+backend/.venv/
+backend/.pytest_cache/
+backend/__pycache__/
+backend/*.db
+backend/*.sqlite
+backend/*.sqlite3
+backend/.env
+backend/tests/
+
+app/.dart_tool/
+app/build/
+app/android/
+app/ios/
+app/macos/
+app/test/
+app/.flutter-plugins*
+
+.DS_Store
+*.log
