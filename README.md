@@ -6,12 +6,15 @@
 
 *Built for the **Gemini Sprint 4 Hackathon***
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Google%20Cloud%20Run-4285F4?logo=googlecloud&logoColor=white)](https://physiomirror-968856309979.asia-south1.run.app)
 [![Flutter](https://img.shields.io/badge/Flutter-3.x%20Web%20%7C%20iOS%20%7C%20Android-02569B?logo=flutter&logoColor=white)](app/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-Python%203.11+-009688?logo=fastapi&logoColor=white)](backend/)
 [![MediaPipe](https://img.shields.io/badge/MediaPipe-Pose%20Landmarker%20Full%203D-11644D)](app/web/mediapipe_bridge.js)
 [![Privacy](https://img.shields.io/badge/Privacy-100%25%20Zero--Video%20RAM--Only-11644D)](.agents/rules/02-privacy-and-zero-video.md)
 [![Languages](https://img.shields.io/badge/Voice%20%26%20UI-EN%20%7C%20हिं%20%7C%20தமி%20%7C%20తెలు%20%7C%20ಕನ್ನ-C84B24)](app/lib/core/i18n/)
 [![Tests](https://img.shields.io/badge/Automated%20Tests-48%2F48%20Passing-11644D)](#9-verification--automated-test-matrix)
+
+**Live App (Google Cloud Run · Mumbai):** https://physiomirror-968856309979.asia-south1.run.app
 
 **Prop your phone on the bedroom floor. Follow Coach Mira in your mother tongue. Send your doctor a `≤12 KB` WhatsApp report — with zero video ever recorded or uploaded.**
 
