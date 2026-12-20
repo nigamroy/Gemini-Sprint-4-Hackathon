@@ -358,16 +358,20 @@ class _LiveSessionScreenState extends ConsumerState<LiveSessionScreen> {
                     );
                   }
 
-                  // Mobile / Narrow Tablet vertical layout (zero overflow)
+                  // Mobile / Narrow Tablet vertical layout:
+                  // Edge-to-edge full-screen camera stage with transparent in-window
+                  // Rep HUD + Coach Mira PiP, followed by scrollable clinical controls.
+                  final mobileStageHeight = _activeMode == PoseStreamMode.liveWebcam
+                      ? (constraints.maxHeight - 16).clamp(520.0, 820.0)
+                      : (constraints.maxHeight * 0.80).clamp(470.0, 680.0);
+
                   return SingleChildScrollView(
-                    padding: const EdgeInsets.fromLTRB(14, 12, 14, 24),
+                    padding: const EdgeInsets.fromLTRB(10, 8, 10, 24),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
                         SizedBox(
-                          height: _activeMode == PoseStreamMode.liveWebcam
-                              ? 360
-                              : 430,
+                          height: mobileStageHeight,
                           child: _buildCameraTrackingStage(
                             context,
                             prescription,
@@ -398,6 +402,115 @@ class _LiveSessionScreenState extends ConsumerState<LiveSessionScreen> {
 
   Widget _buildTopBar(BuildContext context, SupportedLanguage language) {
     final s = AppStrings.of(language);
+    final isNarrow = MediaQuery.sizeOf(context).width < 940;
+
+    if (isNarrow) {
+      // Sleek single-row mobile bar (~54 px) so the camera window gets full-screen height
+      return Container(
+        width: double.infinity,
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+        decoration: const BoxDecoration(
+          color: PhysioColors.white,
+          border: Border(
+            bottom: BorderSide(color: PhysioColors.border, width: 1),
+          ),
+        ),
+        child: Row(
+          children: [
+            SizedBox(
+              width: 40,
+              height: 40,
+              child: IconButton(
+                padding: EdgeInsets.zero,
+                tooltip: s.back,
+                onPressed: () {
+                  _poseService.stop();
+                  _voiceCoach.stopSpeaking();
+                  widget.onExit();
+                },
+                icon: const Icon(Icons.arrow_back_rounded, size: 22),
+              ),
+            ),
+            const SizedBox(width: 4),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    s.protocolDisplayName(_protocol),
+                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                          fontWeight: FontWeight.w700,
+                          fontSize: 15,
+                          height: 1.15,
+                        ),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  Text(
+                    s.offlineZeroUploaded,
+                    style: PhysioTheme.telemetry(
+                      fontSize: 10,
+                      fontWeight: FontWeight.w700,
+                      color: PhysioColors.spruce,
+                    ),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(width: 6),
+            const LanguagePillBar(compact: true),
+            const SizedBox(width: 6),
+            SizedBox(
+              width: 40,
+              height: 40,
+              child: Material(
+                color: _voiceCoach.muted
+                    ? PhysioColors.clayWash
+                    : PhysioColors.stone,
+                borderRadius: BorderRadius.circular(10),
+                child: InkWell(
+                  borderRadius: BorderRadius.circular(10),
+                  onTap: () => setState(() {
+                    _voiceCoach.muted = !_voiceCoach.muted;
+                  }),
+                  child: Icon(
+                    _voiceCoach.muted
+                        ? Icons.volume_off_rounded
+                        : Icons.volume_up_rounded,
+                    size: 20,
+                    color: _voiceCoach.muted
+                        ? PhysioColors.terracotta
+                        : PhysioColors.spruce,
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(width: 6),
+            SizedBox(
+              width: 40,
+              height: 40,
+              child: Material(
+                color: PhysioColors.sageWash,
+                borderRadius: BorderRadius.circular(10),
+                child: InkWell(
+                  borderRadius: BorderRadius.circular(10),
+                  onTap: () => showMiraHelpSheet(context),
+                  child: const Icon(
+                    Icons.support_agent_rounded,
+                    size: 20,
+                    color: PhysioColors.spruceDark,
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+      );
+    }
+
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
@@ -731,40 +844,42 @@ class _LiveSessionScreenState extends ConsumerState<LiveSessionScreen> {
               ),
             ),
 
-          // 5. Calm Loose-Clothing Occlusion Overlay Banner (Live Webcam mode; Guided Demo shows inline)
+          // 5. Compact Translucent Occlusion Pill (non-blocking top banner in Live Webcam mode)
           if (isLiveWebcam && _snapshot.isOccluded && !isAborted)
             Positioned(
-              left: 14,
-              right: _showCoachPip ? (compactPip ? 118 : 148) : 14,
-              bottom: 14,
+              left: 12,
+              right: 12,
+              top: compactPip ? 96 : 62,
               child: Container(
                 padding:
-                    const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+                    const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                 decoration: BoxDecoration(
-                  color: PhysioColors.paper.withValues(alpha: 0.96),
-                  borderRadius: BorderRadius.circular(14),
+                  color: PhysioColors.hudObsidian.withValues(alpha: 0.72),
+                  borderRadius: BorderRadius.circular(12),
                   border: Border.all(
-                    color: PhysioColors.spruce,
-                    width: 1.4,
+                    color: PhysioColors.hudAmber.withValues(alpha: 0.7),
+                    width: 1.0,
                   ),
                 ),
                 child: Row(
                   children: [
                     const Icon(
                       Icons.accessibility_new_rounded,
-                      color: PhysioColors.spruce,
-                      size: 22,
+                      color: PhysioColors.hudAmber,
+                      size: 18,
                     ),
-                    const SizedBox(width: 10),
+                    const SizedBox(width: 8),
                     Expanded(
                       child: Text(
                         AppStrings.of(ref.watch(languageProvider))
                             .looseClothingBanner,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
-                          color: PhysioColors.ink,
-                          fontSize: 14,
-                          fontWeight: FontWeight.w700,
-                          height: 1.3,
+                          color: Colors.white,
+                          fontSize: 12.5,
+                          fontWeight: FontWeight.w600,
+                          height: 1.25,
                         ),
                       ),
                     ),
@@ -773,33 +888,182 @@ class _LiveSessionScreenState extends ConsumerState<LiveSessionScreen> {
               ),
             ),
 
-          // 6. Picture-in-Picture Live Animated Coach Mira Companion (Live Webcam mode only;
-          // Guided Demo already gives Mira her own dedicated large half-stage pane!)
-          if (isLiveWebcam && _showCoachPip)
+          // 6. Translucent In-Camera Rep Counter & Phase Overlay (Live Webcam mode)
+          // Lets the patient see reps, phase, angle, and hold progress directly over
+          // the full-screen camera view with glass-obsidian transparency.
+          if (isLiveWebcam && !isAborted)
             Positioned(
-              right: 12,
+              left: 12,
               bottom: 12,
-              child: _CoachMiraPipCard(
-                protocol: _protocol,
-                playing: !isAborted,
-                compact: compactPip,
-                onToggleHide: () => setState(() => _showCoachPip = false),
-              ),
-            )
-          else if (isLiveWebcam)
-            Positioned(
-              right: 12,
-              bottom: 12,
-              child: FilledButton.tonalIcon(
-                style: FilledButton.styleFrom(
-                  backgroundColor: PhysioColors.paper.withValues(alpha: 0.94),
-                  foregroundColor: PhysioColors.spruceDark,
-                  minimumSize: const Size(48, 44),
-                  padding: const EdgeInsets.symmetric(horizontal: 12),
+              child: ConstrainedBox(
+                constraints: BoxConstraints(maxWidth: compactPip ? 210 : 250),
+                child: Container(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: compactPip ? 12 : 14,
+                    vertical: compactPip ? 10 : 12,
+                  ),
+                  decoration: BoxDecoration(
+                    color: PhysioColors.hudObsidian.withValues(alpha: 0.58),
+                    borderRadius: BorderRadius.circular(16),
+                    border: Border.all(
+                      color: hasFault
+                          ? PhysioColors.terracotta.withValues(alpha: 0.85)
+                          : Colors.white.withValues(alpha: 0.18),
+                      width: 1.1,
+                    ),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          _FsmPhasePill(
+                            phase: _snapshot.phase,
+                            hasFault: hasFault,
+                          ),
+                          const SizedBox(width: 6),
+                          Text(
+                            '${_snapshot.primaryAngleDeg.toStringAsFixed(0)}°',
+                            style: PhysioTheme.telemetry(
+                              fontSize: 12.5,
+                              fontWeight: FontWeight.w700,
+                              color: Colors.white.withValues(alpha: 0.92),
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 4),
+                      FittedBox(
+                        fit: BoxFit.scaleDown,
+                        alignment: Alignment.centerLeft,
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.baseline,
+                          textBaseline: TextBaseline.alphabetic,
+                          children: [
+                            Text(
+                              _snapshot.totalCompletedReps
+                                  .toString()
+                                  .padLeft(2, '0'),
+                              style: PhysioTheme.telemetry(
+                                fontSize: compactPip ? 44 : 52,
+                                fontWeight: FontWeight.w800,
+                                color: hasFault
+                                    ? PhysioColors.hudAmber
+                                    : PhysioColors.hudMint,
+                                height: 1.0,
+                              ),
+                            ),
+                            Text(
+                              '/${_snapshot.targetReps.toString().padLeft(2, '0')}',
+                              style: PhysioTheme.telemetry(
+                                fontSize: compactPip ? 20 : 24,
+                                fontWeight: FontWeight.w600,
+                                color: Colors.white.withValues(alpha: 0.65),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        'CLEAN ${_snapshot.cleanReps} · COMP ${_snapshot.compensatedReps} · OFFLINE',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: PhysioTheme.telemetry(
+                          fontSize: 10,
+                          fontWeight: FontWeight.w600,
+                          color: Colors.white.withValues(alpha: 0.78),
+                        ),
+                      ),
+                      if (_snapshot.phase == FsmPhase.isoHold) ...[
+                        const SizedBox(height: 5),
+                        ClipRRect(
+                          borderRadius: BorderRadius.circular(99),
+                          child: LinearProgressIndicator(
+                            minHeight: 4,
+                            value: (_snapshot.holdElapsedSec /
+                                    (_snapshot.holdTargetSec <= 0
+                                        ? 1.0
+                                        : _snapshot.holdTargetSec))
+                                .clamp(0.0, 1.0),
+                            backgroundColor:
+                                Colors.white.withValues(alpha: 0.18),
+                            valueColor: const AlwaysStoppedAnimation(
+                              PhysioColors.hudMint,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ],
+                  ),
                 ),
-                onPressed: () => setState(() => _showCoachPip = true),
-                icon: const Icon(Icons.visibility_outlined, size: 18),
-                label: const Text('Show Mira'),
+              ),
+            ),
+
+          // 7. Compact Translucent Coach Mira PiP + Quick In-Camera STOP Control (Live Webcam)
+          if (isLiveWebcam && !isAborted)
+            Positioned(
+              right: 12,
+              bottom: 12,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  if (_showCoachPip)
+                    _CoachMiraPipCard(
+                      protocol: _protocol,
+                      playing: !isAborted,
+                      compact: compactPip,
+                      onToggleHide: () => setState(() => _showCoachPip = false),
+                    )
+                  else
+                    FilledButton.tonalIcon(
+                      style: FilledButton.styleFrom(
+                        backgroundColor:
+                            PhysioColors.paper.withValues(alpha: 0.88),
+                        foregroundColor: PhysioColors.spruceDark,
+                        minimumSize: const Size(44, 38),
+                        padding: const EdgeInsets.symmetric(horizontal: 10),
+                      ),
+                      onPressed: () => setState(() => _showCoachPip = true),
+                      icon: const Icon(Icons.visibility_outlined, size: 16),
+                      label: const Text(
+                        'Mira',
+                        style: TextStyle(fontSize: 12.5),
+                      ),
+                    ),
+                  if (compactPip) ...[
+                    const SizedBox(height: 8),
+                    SizedBox(
+                      height: 44,
+                      child: FilledButton.icon(
+                        style: FilledButton.styleFrom(
+                          backgroundColor:
+                              PhysioColors.terracotta.withValues(alpha: 0.92),
+                          foregroundColor: Colors.white,
+                          padding: const EdgeInsets.symmetric(horizontal: 12),
+                          minimumSize: const Size(88, 44),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                        ),
+                        onPressed: () => _handleEmergencyAbort(
+                          reason: 'mobile_camera_stop_button',
+                        ),
+                        icon: const Icon(Icons.stop_circle_rounded, size: 18),
+                        label: const Text(
+                          'STOP',
+                          style: TextStyle(
+                            fontSize: 13,
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ],
               ),
             ),
 
@@ -1560,11 +1824,14 @@ class _CoachMiraPipCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: compact ? 112 : 144,
+      width: compact ? 92 : 132,
       decoration: BoxDecoration(
-        color: PhysioColors.paper.withValues(alpha: 0.96),
+        color: PhysioColors.paper.withValues(alpha: 0.88),
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: PhysioColors.borderStrong, width: 1.2),
+        border: Border.all(
+          color: Colors.white.withValues(alpha: 0.35),
+          width: 1.1,
+        ),
       ),
       clipBehavior: Clip.antiAlias,
       child: Column(
@@ -1573,7 +1840,7 @@ class _CoachMiraPipCard extends StatelessWidget {
           Stack(
             children: [
               Container(
-                height: compact ? 98 : 124,
+                height: compact ? 84 : 114,
                 width: double.infinity,
                 color: PhysioColors.paper,
                 padding: const EdgeInsets.all(4),

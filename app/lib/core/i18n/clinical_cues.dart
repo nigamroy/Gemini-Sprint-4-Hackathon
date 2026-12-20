@@ -169,15 +169,15 @@ class ClinicalCues {
   static String assistantWelcome(SupportedLanguage language) {
     switch (language) {
       case SupportedLanguage.hi:
-        return 'नमस्ते! मैं मीरा हूँ, आपकी PhysioMirror सहायक। फ़ोन सेटअप, ढीले कपड़ों, सुरक्षित सीमा (Safe ROM), या डॉक्टर को व्हाट्सएप रिपोर्ट भेजने के बारे में कुछ भी पूछें।';
+        return 'नमस्ते! मैं मीरा हूँ। फ़ोन सेटअप, ढीले कपड़े, अभ्यास या 12 KB डॉक्टर कार्ड के बारे में पूछें।';
       case SupportedLanguage.ta:
-        return 'வணக்கம்! நான் மீரா, உங்கள் PhysioMirror உதவியாளர். போன் அமைப்பு, பயிற்சி வழிகாட்டுதல் அல்லது வாட்ஸ்அப் டாக்டர் கார்டு பற்றி எதையும் கேளுங்கள்.';
+        return 'வணக்கம்! நான் மீரா. போன் அமைப்பு, பயிற்சி அல்லது 12 KB டாக்டர் கார்டு பற்றி கேளுங்கள்.';
       case SupportedLanguage.te:
-        return 'నమస్కారం! నేను మీరా, మీ PhysioMirror సహాయకురాలిని. ఫోన్ సెటప్, వ్యాయామ పద్ధతి లేదా వాట్సాప్ డాక్టర్ కార్డ్ గురించి ఏదైనా అడగండి.';
+        return 'నమస్కారం! నేను మీరా. ఫోన్ సెటప్, వ్యాయామాలు లేదా 12 KB డాక్టర్ కార్డ్ గురించి అడగండి.';
       case SupportedLanguage.kn:
-        return 'ನಮಸ್ಕಾರ! ನಾನು ಮೀರಾ, ನಿಮ್ಮ PhysioMirror ಸಹಾಯಕಿ. ಫೋನ್ ಸೆಟಪ್, ವ್ಯಾಯಾಮ ಮಾರ್ಗದರ್ಶನ ಅಥವಾ ವಾಟ್ಸಾಪ್ ಡಾಕ್ಟರ್ ಕಾರ್ಡ್ ಬಗ್ಗೆ ಏನಾದರೂ ಕೇಳಿ.';
+        return 'ನಮಸ್ಕಾರ! ನಾನು ಮೀರಾ. ಫೋನ್ ಸೆಟಪ್, ವ್ಯಾಯಾಮ ಅಥವಾ 12 KB ಡಾಕ್ಟರ್ ಕಾರ್ಡ್ ಬಗ್ಗೆ ಕೇಳಿ.';
       case SupportedLanguage.en:
-        return 'Namaste! I am Mira, your PhysioMirror care guide. Ask me how to prop your phone on the floor, adjust for loose clothing, perform your prescribed exercises, or share your 12 KB Doctor Card on WhatsApp.';
+        return 'Namaste! I’m Mira. Ask me about floor setup, loose clothing, exercises, or your 12 KB Doctor Card.';
     }
   }
 

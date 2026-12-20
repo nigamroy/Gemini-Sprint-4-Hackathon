@@ -144,13 +144,13 @@ class _AssistantChatScreenState extends ConsumerState<AssistantChatScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              // 1. Warm Header with Coach Mira Circular Portrait
+              // 1. Sleek Single-Row Header with Coach Mira Portrait (~48 px)
               Container(
                 padding: EdgeInsets.fromLTRB(
-                  widget.embedded ? 18 : 24,
-                  widget.embedded ? 14 : 18,
-                  widget.embedded ? 12 : 24,
-                  14,
+                  widget.embedded ? 14 : 16,
+                  widget.embedded ? 10 : 8,
+                  widget.embedded ? 10 : 16,
+                  8,
                 ),
                 decoration: const BoxDecoration(
                   color: PhysioColors.white,
@@ -164,9 +164,9 @@ class _AssistantChatScreenState extends ConsumerState<AssistantChatScreen> {
                     if (widget.embedded)
                       Center(
                         child: Container(
-                          width: 40,
+                          width: 36,
                           height: 4,
-                          margin: const EdgeInsets.only(bottom: 12),
+                          margin: const EdgeInsets.only(bottom: 8),
                           decoration: BoxDecoration(
                             color: PhysioColors.borderStrong,
                             borderRadius: BorderRadius.circular(99),
@@ -175,57 +175,56 @@ class _AssistantChatScreenState extends ConsumerState<AssistantChatScreen> {
                       ),
                     Row(
                       children: [
-                        const _MiraPortrait(size: 50),
-                        const SizedBox(width: 14),
+                        const _MiraPortrait(size: 34),
+                        const SizedBox(width: 10),
                         Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
+                          child: Row(
                             children: [
-                              Text(
-                                AppStrings.of(lang).miraCareGuideTitle,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: const TextStyle(
-                                  fontSize: 19,
-                                  fontWeight: FontWeight.w700,
-                                  color: PhysioColors.ink,
-                                  letterSpacing: -0.2,
+                              Flexible(
+                                child: Text(
+                                  AppStrings.of(lang).miraCareGuideTitle,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: const TextStyle(
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.w700,
+                                    color: PhysioColors.ink,
+                                    letterSpacing: -0.2,
+                                  ),
                                 ),
                               ),
-                              const SizedBox(height: 3),
-                              Wrap(
-                                spacing: 8,
-                                runSpacing: 4,
-                                crossAxisAlignment: WrapCrossAlignment.center,
-                                children: [
-                                  Row(
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: [
-                                      Container(
-                                        width: 8,
-                                        height: 8,
-                                        decoration: const BoxDecoration(
-                                          color: PhysioColors.spruce,
-                                          shape: BoxShape.circle,
-                                        ),
+                              const SizedBox(width: 8),
+                              Container(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 7,
+                                  vertical: 2,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: PhysioColors.sageWash,
+                                  borderRadius: BorderRadius.circular(99),
+                                ),
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Container(
+                                      width: 6,
+                                      height: 6,
+                                      decoration: const BoxDecoration(
+                                        color: PhysioColors.spruce,
+                                        shape: BoxShape.circle,
                                       ),
-                                      const SizedBox(width: 6),
-                                      Flexible(
-                                        child: Text(
-                                          isBackendOnline
-                                              ? '${lang.fullName} · Online + Offline ready'
-                                              : '${lang.fullName} · Offline Care Guide',
-                                          overflow: TextOverflow.ellipsis,
-                                          style: const TextStyle(
-                                            fontSize: 14,
-                                            fontWeight: FontWeight.w500,
-                                            color: PhysioColors.slate,
-                                          ),
-                                        ),
+                                    ),
+                                    const SizedBox(width: 4),
+                                    Text(
+                                      isBackendOnline ? 'Online' : 'Offline',
+                                      style: const TextStyle(
+                                        fontSize: 11,
+                                        fontWeight: FontWeight.w700,
+                                        color: PhysioColors.spruceDark,
                                       ),
-                                    ],
-                                  ),
-                                ],
+                                    ),
+                                  ],
+                                ),
                               ),
                             ],
                           ),
@@ -235,12 +234,13 @@ class _AssistantChatScreenState extends ConsumerState<AssistantChatScreen> {
                             onPressed: () => Navigator.of(context).pop(),
                             tooltip: 'Close Mira Care Guide',
                             constraints: const BoxConstraints(
-                              minWidth: 48,
-                              minHeight: 48,
+                              minWidth: 40,
+                              minHeight: 40,
                             ),
+                            padding: EdgeInsets.zero,
                             icon: const Icon(
                               Icons.close_rounded,
-                              size: 26,
+                              size: 22,
                               color: PhysioColors.ink,
                             ),
                           ),
@@ -250,10 +250,10 @@ class _AssistantChatScreenState extends ConsumerState<AssistantChatScreen> {
                 ),
               ),
 
-              // 2. Persistent Non-Diagnostic Safety Notice Strip
+              // 2. Slim 1-Line Non-Diagnostic Safety Strip (~28 px, leaves max room for chat)
               Container(
                 padding:
-                    const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
+                    const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
                 decoration: const BoxDecoration(
                   color: PhysioColors.stone,
                   border: Border(
@@ -261,20 +261,20 @@ class _AssistantChatScreenState extends ConsumerState<AssistantChatScreen> {
                   ),
                 ),
                 child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     const Icon(
                       Icons.verified_user_outlined,
-                      size: 18,
+                      size: 14,
                       color: PhysioColors.spruce,
                     ),
-                    const SizedBox(width: 9),
+                    const SizedBox(width: 6),
                     Expanded(
                       child: Text(
                         AppStrings.of(lang).chatbotSafetyNotice,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
-                          fontSize: 14,
-                          height: 1.4,
+                          fontSize: 12,
                           color: PhysioColors.slate,
                         ),
                       ),
@@ -283,86 +283,72 @@ class _AssistantChatScreenState extends ConsumerState<AssistantChatScreen> {
                 ),
               ),
 
-              // 3. Scrollable Elder-Readable Conversation Feed
+              // 3. Spacious Scrollable Conversation Feed (3-5 messages visible at once)
               Expanded(
                 child: ListView.builder(
                   controller: _scrollController,
                   padding: EdgeInsets.fromLTRB(
-                    widget.embedded ? 16 : 24,
-                    18,
-                    widget.embedded ? 16 : 24,
+                    widget.embedded ? 12 : 16,
                     12,
+                    widget.embedded ? 12 : 16,
+                    10,
                   ),
                   itemCount: messages.length + (_isSending ? 1 : 0),
                   itemBuilder: (context, index) {
                     if (_isSending && index == messages.length) {
                       return const Padding(
-                        padding: EdgeInsets.only(bottom: 12),
+                        padding: EdgeInsets.only(bottom: 10),
                         child: _TypingIndicatorBubble(),
                       );
                     }
                     final message = messages[index];
                     return Padding(
-                      padding: const EdgeInsets.only(bottom: 14),
+                      padding: const EdgeInsets.only(bottom: 10),
                       child: _ChatMessageBubble(message: message),
                     );
                   },
                 ),
               ),
 
-              // 4. 1-Tap Localized Quick Help Chips (compact horizontal rail for maximum chat room)
-              Container(
-                padding: EdgeInsets.fromLTRB(
-                  widget.embedded ? 14 : 20,
-                  8,
-                  widget.embedded ? 14 : 20,
-                  8,
-                ),
-                decoration: const BoxDecoration(
-                  color: PhysioColors.paper,
-                  border: Border(
-                    top: BorderSide(color: PhysioColors.border, width: 1),
+              // 4. Compact 1-Row Quick Prompts (shown before first user message, then auto-hides)
+              if (messages.length <= 1)
+                Container(
+                  padding: EdgeInsets.fromLTRB(
+                    widget.embedded ? 12 : 14,
+                    6,
+                    widget.embedded ? 12 : 14,
+                    6,
+                  ),
+                  decoration: const BoxDecoration(
+                    color: PhysioColors.paper,
+                    border: Border(
+                      top: BorderSide(color: PhysioColors.border, width: 1),
+                    ),
+                  ),
+                  child: SingleChildScrollView(
+                    scrollDirection: Axis.horizontal,
+                    child: Row(
+                      children: [
+                        for (int i = 0; i < quickPrompts.length; i++) ...[
+                          if (i > 0) const SizedBox(width: 6),
+                          _QuickHelpChip(
+                            label: quickPrompts[i],
+                            enabled: !_isSending,
+                            onTap: () => _handleSend(quickPrompts[i]),
+                          ),
+                        ],
+                      ],
+                    ),
                   ),
                 ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(
-                      AppStrings.of(lang).quickQuestionsTitle,
-                      style: const TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w600,
-                        color: PhysioColors.slate,
-                      ),
-                    ),
-                    const SizedBox(height: 6),
-                    SingleChildScrollView(
-                      scrollDirection: Axis.horizontal,
-                      child: Row(
-                        children: [
-                          for (int i = 0; i < quickPrompts.length; i++) ...[
-                            if (i > 0) const SizedBox(width: 8),
-                            _QuickHelpChip(
-                              label: quickPrompts[i],
-                              enabled: !_isSending,
-                              onTap: () => _handleSend(quickPrompts[i]),
-                            ),
-                          ],
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-              ),
 
-              // 5. Large 56 dp Input Bar + Clear Send Button
+              // 5. Sleek Single-Line Input Bar + Send Button
               Container(
                 padding: EdgeInsets.fromLTRB(
-                  widget.embedded ? 14 : 20,
+                  widget.embedded ? 12 : 14,
+                  8,
+                  widget.embedded ? 12 : 14,
                   10,
-                  widget.embedded ? 14 : 20,
-                  widget.embedded ? 16 : 16,
                 ),
                 decoration: const BoxDecoration(
                   color: PhysioColors.white,
@@ -374,63 +360,61 @@ class _AssistantChatScreenState extends ConsumerState<AssistantChatScreen> {
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
                     Expanded(
-                      child: ConstrainedBox(
-                        constraints: const BoxConstraints(minHeight: 56),
-                        child: TextField(
-                          controller: _inputController,
-                          enabled: !_isSending,
-                          textInputAction: TextInputAction.send,
-                          onSubmitted: (_) => _handleSend(),
-                          minLines: 1,
-                          maxLines: 3,
-                          style: const TextStyle(
-                            fontSize: 16.5,
-                            color: PhysioColors.ink,
-                            height: 1.35,
+                      child: TextField(
+                        controller: _inputController,
+                        enabled: !_isSending,
+                        textInputAction: TextInputAction.send,
+                        onSubmitted: (_) => _handleSend(),
+                        minLines: 1,
+                        maxLines: 2,
+                        style: const TextStyle(
+                          fontSize: 15,
+                          color: PhysioColors.ink,
+                          height: 1.3,
+                        ),
+                        decoration: InputDecoration(
+                          isDense: true,
+                          hintText: _inputHintFor(lang),
+                          hintStyle: const TextStyle(
+                            fontSize: 14.5,
+                            color: PhysioColors.muted,
                           ),
-                          decoration: InputDecoration(
-                            hintText: _inputHintFor(lang),
-                            hintStyle: const TextStyle(
-                              fontSize: 16,
-                              color: PhysioColors.muted,
-                            ),
-                            filled: true,
-                            fillColor: PhysioColors.paper,
-                            contentPadding: const EdgeInsets.symmetric(
-                              horizontal: 16,
-                              vertical: 15,
-                            ),
+                          filled: true,
+                          fillColor: PhysioColors.paper,
+                          contentPadding: const EdgeInsets.symmetric(
+                            horizontal: 14,
+                            vertical: 12,
                           ),
                         ),
                       ),
                     ),
-                    const SizedBox(width: 10),
+                    const SizedBox(width: 8),
                     SizedBox(
-                      width: 56,
-                      height: 56,
+                      width: 46,
+                      height: 46,
                       child: FilledButton(
                         onPressed: _isSending ? null : () => _handleSend(),
                         style: FilledButton.styleFrom(
                           padding: EdgeInsets.zero,
-                          minimumSize: const Size(56, 56),
+                          minimumSize: const Size(46, 46),
                           backgroundColor: PhysioColors.spruce,
                           disabledBackgroundColor: PhysioColors.borderStrong,
                           shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(16),
+                            borderRadius: BorderRadius.circular(13),
                           ),
                         ),
                         child: _isSending
                             ? const SizedBox(
-                                width: 22,
-                                height: 22,
+                                width: 20,
+                                height: 20,
                                 child: CircularProgressIndicator(
-                                  strokeWidth: 2.4,
+                                  strokeWidth: 2.2,
                                   color: Colors.white,
                                 ),
                               )
                             : const Icon(
                                 Icons.send_rounded,
-                                size: 24,
+                                size: 21,
                                 color: Colors.white,
                               ),
                       ),
@@ -459,21 +443,21 @@ class _ChatMessageBubble extends StatelessWidget {
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 520),
           child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 13),
+            padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 10),
             decoration: const BoxDecoration(
               color: PhysioColors.spruce,
               borderRadius: BorderRadius.only(
-                topLeft: Radius.circular(18),
-                topRight: Radius.circular(18),
-                bottomLeft: Radius.circular(18),
+                topLeft: Radius.circular(16),
+                topRight: Radius.circular(16),
+                bottomLeft: Radius.circular(16),
                 bottomRight: Radius.circular(5),
               ),
             ),
             child: Text(
               message.text,
               style: const TextStyle(
-                fontSize: 16.5,
-                height: 1.45,
+                fontSize: 14.5,
+                height: 1.38,
                 color: Colors.white,
                 fontWeight: FontWeight.w500,
               ),
@@ -572,48 +556,30 @@ class _ChatMessageBubble extends StatelessWidget {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const _MiraPortrait(size: 36),
-        const SizedBox(width: 10),
+        const _MiraPortrait(size: 30),
+        const SizedBox(width: 8),
         Flexible(
           child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 560),
+            constraints: const BoxConstraints(maxWidth: 540),
             child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+              padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 10),
               decoration: BoxDecoration(
                 color: PhysioColors.white,
                 borderRadius: const BorderRadius.only(
                   topLeft: Radius.circular(5),
-                  topRight: Radius.circular(18),
-                  bottomLeft: Radius.circular(18),
-                  bottomRight: Radius.circular(18),
+                  topRight: Radius.circular(16),
+                  bottomLeft: Radius.circular(16),
+                  bottomRight: Radius.circular(16),
                 ),
                 border: Border.all(color: PhysioColors.border, width: 1),
               ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    message.text,
-                    style: const TextStyle(
-                      fontSize: 16.5,
-                      height: 1.48,
-                      color: PhysioColors.ink,
-                    ),
-                  ),
-                  if (message.source != null) ...[
-                    const SizedBox(height: 8),
-                    Text(
-                      message.source!.contains('offline')
-                          ? 'Offline Care Guide'
-                          : 'Mira Care Guide',
-                      style: PhysioTheme.telemetry(
-                        fontSize: 11.5,
-                        fontWeight: FontWeight.w500,
-                        color: PhysioColors.muted,
-                      ),
-                    ),
-                  ],
-                ],
+              child: Text(
+                message.text,
+                style: const TextStyle(
+                  fontSize: 14.5,
+                  height: 1.38,
+                  color: PhysioColors.ink,
+                ),
               ),
             ),
           ),
@@ -643,19 +609,19 @@ class _QuickHelpChip extends StatelessWidget {
         onTap: enabled ? onTap : null,
         borderRadius: BorderRadius.circular(12),
         child: Container(
-          constraints: const BoxConstraints(minHeight: 44),
-          padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 9),
+          constraints: const BoxConstraints(minHeight: 36),
+          padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 7),
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular(10),
             border: Border.all(color: PhysioColors.sageBorder, width: 1),
           ),
           child: Text(
             label,
             style: TextStyle(
-              fontSize: 14.5,
+              fontSize: 13,
               fontWeight: FontWeight.w600,
               color: enabled ? PhysioColors.spruceDark : PhysioColors.muted,
-              height: 1.25,
+              height: 1.2,
             ),
           ),
         ),
