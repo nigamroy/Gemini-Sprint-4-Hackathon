@@ -36,3 +36,4 @@ app/macos/Pods/
 .idea/
 .vscode/
 *.swp
+*.mp4
