@@ -97,7 +97,7 @@ flowchart TB
 ## 3. How PhysioMirror Works
 
 1. **Exercise-Motion Splash & Today's Prescribed Plan**
-   - Opens with an animated exercise-motion splash screen ([physio_splash_screen.dart](app/lib/features/splash/physio_splash_screen.dart)) displaying 60 FPS Coach Mira inside a synchronized kinematic `3D ROM` sweep ring, transitioning cleanly into **Sunita Sharma's** personalized daily plan featuring **Standing Hip Abduction** as the default hero protocol alongside all 6 prescribed exercises.
+   - Opens with an animated exercise-motion splash screen ([physio_splash_screen.dart](app/lib/features/splash/physio_splash_screen.dart)) displaying 60 FPS Coach Mira inside a synchronized kinematic `3D ROM` sweep ring, transitioning cleanly into the personalized daily plan featuring **Standing Hip Abduction** as the default hero protocol alongside all 6 prescribed exercises.
    - Instant 1-tap **Language Dropdown** in the Top App Bar translates 100% of UI labels, exercise steps, phase cues, and Coach Mira's voice between **English, हिन्दी, தமிழ், తెలుగు, and ಕನ್ನಡ**.
 
 2. **10-Second Zero-Tripod Floor Calibration**

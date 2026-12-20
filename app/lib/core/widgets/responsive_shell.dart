@@ -8,7 +8,7 @@ import '../theme/physio_theme.dart';
 import 'language_pill_bar.dart';
 
 /// Responsive Warm Clinical Atelier shell with a clean Top App Bar
-/// ("Hi, Sunita" + compact Language Dropdown), adaptive Desktop Sidebar /
+/// ("Hi, User" + compact Language Dropdown), adaptive Desktop Sidebar /
 /// Mobile Bottom Navigation Bar (with neutral circular Chat icon — no "Mira AI"
 /// clutter in bottom nav), and a gentle circular floating chatbot launcher.
 class ResponsiveShell extends ConsumerWidget {
@@ -103,7 +103,7 @@ class ResponsiveShell extends ConsumerWidget {
   }
 }
 
-/// Clean Top App Bar holding personal greeting ("Hi, Sunita") + compact
+/// Clean Top App Bar holding personal greeting ("Hi, User") + compact
 /// Language Dropdown menu so the rest of the screen stays airy and calm.
 class _PhysioTopAppBar extends StatelessWidget {
   const _PhysioTopAppBar({
@@ -474,7 +474,7 @@ class _DesktopSidebarRail extends ConsumerWidget {
                       const Spacer(),
                       const SizedBox(height: 16),
 
-                      // Active Patient Card (Female profile: Sunita Sharma)
+                      // Active Patient Card (Generic profile: User)
                       Container(
                         padding: const EdgeInsets.all(12),
                         decoration: BoxDecoration(

@@ -24,9 +24,10 @@ Future<void> _verifyFullAppFlows(WidgetTester tester, Size viewportSize) async {
   );
   await tester.pump(const Duration(milliseconds: 350));
 
-  // 1. Top App Bar shows female profile ("Hi, Sunita") + Standing Hip Abduction default
-  expect(find.text('Hi, Sunita'), findsWidgets);
+  // 1. Top App Bar shows generic profile ("Hi, User") + Standing Hip Abduction default
+  expect(find.text('Hi, User'), findsWidgets);
   expect(find.textContaining('Ramesh'), findsNothing);
+  expect(find.textContaining('Sunita'), findsNothing);
   expect(find.text('Standing Hip Abduction'), findsWidgets);
   expect(find.byType(AnimatedMiraCoach), findsWidgets);
 
@@ -56,7 +57,7 @@ Future<void> _verifyFullAppFlows(WidgetTester tester, Size viewportSize) async {
   await tester.tap(find.text('हिन्दी').last);
   await tester.pump();
   await tester.pump(const Duration(milliseconds: 400));
-  expect(find.text('नमस्ते, सुनीता जी'), findsWidgets);
+  expect(find.text('नमस्ते, यूज़र'), findsWidgets);
   expect(find.text('अभ्यास शुरू करें'), findsWidgets);
   expect(find.textContaining('स्टैंडिंग हिप एबडक्शन'), findsWidgets);
 
@@ -67,7 +68,7 @@ Future<void> _verifyFullAppFlows(WidgetTester tester, Size viewportSize) async {
   await tester.tap(find.text('தமிழ்').last);
   await tester.pump();
   await tester.pump(const Duration(milliseconds: 400));
-  expect(find.text('வணக்கம், சுனிதா'), findsWidgets);
+  expect(find.text('வணக்கம், பயனர்'), findsWidgets);
 
   await tester.tap(find.byType(LanguagePillBar).first);
   await tester.pump();
@@ -269,12 +270,12 @@ void main() {
       expect(find.byType(AnimatedMiraCoach), findsOneWidget);
       expect(tester.takeException(), isNull);
 
-      // Tap "Enter Studio" -> smoothly transitions into Home ("Hi, Sunita")
+      // Tap "Enter Studio" -> smoothly transitions into Home ("Hi, User")
       await tester.tap(find.text('Enter Studio'));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 500));
       expect(find.byType(PhysioSplashScreen), findsNothing);
-      expect(find.text('Hi, Sunita'), findsWidgets);
+      expect(find.text('Hi, User'), findsWidgets);
       expect(tester.takeException(), isNull);
     }
 
@@ -307,7 +308,7 @@ void main() {
     }
   });
 
-  testWidgets('Desktop (1280x800): App Bar, Dropdown, Sunita profile & all 6 screens pass',
+  testWidgets('Desktop (1280x800): App Bar, Dropdown, User profile & all 6 screens pass',
       (tester) async {
     await _verifyFullAppFlows(tester, const Size(1280, 800));
   });

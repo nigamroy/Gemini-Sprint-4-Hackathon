@@ -113,26 +113,27 @@ class ClinicalCues {
 
   static String greetingFor(SupportedLanguage language, String patientName) {
     final first = patientName.split(' ').first;
-    final localizedFirst = first.toLowerCase() == 'sunita'
-        ? switch (language) {
-            SupportedLanguage.hi => 'सुनीता',
-            SupportedLanguage.ta => 'சுனிதா',
-            SupportedLanguage.te => 'సునీత',
-            SupportedLanguage.kn => 'ಸುನೀತಾ',
-            SupportedLanguage.en => 'Sunita',
-          }
-        : first;
+    final isGenericUser = first.toLowerCase() == 'user';
+    if (isGenericUser) {
+      return switch (language) {
+        SupportedLanguage.hi => 'नमस्ते, यूज़र',
+        SupportedLanguage.ta => 'வணக்கம், பயனர்',
+        SupportedLanguage.te => 'నమస్కారం, యూజర్',
+        SupportedLanguage.kn => 'ನಮಸ್ಕಾರ, ಬಳಕೆದಾರ',
+        SupportedLanguage.en => 'Hi, User',
+      };
+    }
     switch (language) {
       case SupportedLanguage.hi:
-        return 'नमस्ते, $localizedFirst जी';
+        return 'नमस्ते, $first जी';
       case SupportedLanguage.ta:
-        return 'வணக்கம், $localizedFirst';
+        return 'வணக்கம், $first';
       case SupportedLanguage.te:
-        return 'నమస్కారం, $localizedFirst గారు';
+        return 'నమస్కారం, $first గారు';
       case SupportedLanguage.kn:
-        return 'ನಮಸ್ಕಾರ, $localizedFirst ಅವರೇ';
+        return 'ನಮಸ್ಕಾರ, $first ಅವರೇ';
       case SupportedLanguage.en:
-        return 'Hi, $localizedFirst';
+        return 'Hi, $first';
     }
   }
 

@@ -230,7 +230,7 @@ async def test_patient_progress_seeded_metrics_and_live_update(client: httpx.Asy
     res = await client.get("/api/v1/patients/pat_ramesh_01/progress")
     assert res.status_code == 200
     p = res.json()
-    assert p["display_name"] == "Sunita Sharma"
+    assert p["display_name"] == "User"
     assert p["age"] == 62
     assert p["rehab_phase_label"] == "Post-ACL Week 4"
     assert p["clinician_name"] == "Dr. Meera Nair, PT"
@@ -316,7 +316,7 @@ async def test_patch_prescription_updates_safe_rom_ceiling_persistently(
 @pytest.mark.parametrize(
     ("lang", "expected_snippet"),
     [
-        ("en", "Sunita Sharma"),
+        ("en", "User"),
         ("hi", "बहुत बढ़िया प्रगति"),
         ("ta", "மிகச் சிறந்த முன்னேற்றம்"),
         ("te", "అద్భుతమైన పురోగతి"),
@@ -445,7 +445,7 @@ async def test_doctor_card_svg_valid_and_under_12kb(client: httpx.AsyncClient):
     assert root.tag.endswith("svg")
 
     svg_text = svg_bytes.decode("utf-8")
-    assert "Sunita Sharma" in svg_text
+    assert "User" in svg_text
     assert "6/7 Days" in svg_text
     assert "88.4°" in svg_text
     assert "9%" in svg_text

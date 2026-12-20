@@ -98,8 +98,8 @@ async def seed_demo_data(session: AsyncSession) -> None:
         select(Patient).where(Patient.patient_id == "pat_ramesh_01")
     )
     if existing is not None:
-        if existing.display_name == "Ramesh Sharma":
-            existing.display_name = "Sunita Sharma"
+        if existing.display_name in {"Ramesh Sharma", "Sunita Sharma"}:
+            existing.display_name = "User"
             await session.commit()
         return
 
@@ -107,7 +107,7 @@ async def seed_demo_data(session: AsyncSession) -> None:
 
     patient = Patient(
         patient_id="pat_ramesh_01",
-        display_name="Sunita Sharma",
+        display_name="User",
         age=62,
         rehab_phase_label="Post-ACL Week 4",
         clinician_name="Dr. Meera Nair, PT",

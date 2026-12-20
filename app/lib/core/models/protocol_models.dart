@@ -599,7 +599,7 @@ class PatientProgressData {
     final nowIso = DateTime.now().toUtc().toIso8601String();
     return PatientProgressData(
       patientId: 'pat_ramesh_01',
-      patientName: 'Sunita Sharma',
+      patientName: 'User',
       patientAge: 62,
       clinicianName: 'Dr. Meera Nair, MPT',
       rehabPhaseLabel: 'Post-ACL Week 4 · Mini-Squat (85°) & Knee Ext',
@@ -660,7 +660,7 @@ class PatientProgressData {
       patientId: json['patient_id'] as String? ?? 'pat_ramesh_01',
       patientName: (json['display_name'] as String?) ??
           (json['patient_name'] as String?) ??
-          'Sunita Sharma',
+          'User',
       patientAge: (json['patient_age'] as num?)?.toInt() ?? 62,
       clinicianName: json['clinician_name'] as String? ?? 'Dr. Meera Nair, MPT',
       rehabPhaseLabel: json['rehab_phase_label'] as String? ??
