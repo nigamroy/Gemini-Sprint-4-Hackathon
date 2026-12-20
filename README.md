@@ -7,6 +7,7 @@
 *Built for the **Gemini Sprint 4 Hackathon***
 
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-Google%20Cloud%20Run-4285F4?logo=googlecloud&logoColor=white)](https://physiomirror-968856309979.asia-south1.run.app)
+[![Android APK](https://img.shields.io/badge/Download-Android%20APK%20v1.0.0-3DDC84?logo=android&logoColor=white)](https://github.com/nigamroy/Gemini-Sprint-4-Hackathon/releases/latest/download/PhysioMirror-v1.0.0.apk)
 [![Flutter](https://img.shields.io/badge/Flutter-3.x%20Web%20%7C%20iOS%20%7C%20Android-02569B?logo=flutter&logoColor=white)](app/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-Python%203.11+-009688?logo=fastapi&logoColor=white)](backend/)
 [![MediaPipe](https://img.shields.io/badge/MediaPipe-Pose%20Landmarker%20Full%203D-11644D)](app/web/mediapipe_bridge.js)
@@ -14,7 +15,8 @@
 [![Languages](https://img.shields.io/badge/Voice%20%26%20UI-EN%20%7C%20हिं%20%7C%20தமி%20%7C%20తెలు%20%7C%20ಕನ್ನ-C84B24)](app/lib/core/i18n/)
 [![Tests](https://img.shields.io/badge/Automated%20Tests-48%2F48%20Passing-11644D)](#9-verification--automated-test-matrix)
 
-**Live App (Google Cloud Run · Mumbai):** https://physiomirror-968856309979.asia-south1.run.app
+**Live Web App (Google Cloud Run · Mumbai):** https://physiomirror-968856309979.asia-south1.run.app  
+**Direct Android APK Download (`v1.0.0`):** [PhysioMirror-v1.0.0.apk](https://github.com/nigamroy/Gemini-Sprint-4-Hackathon/releases/latest/download/PhysioMirror-v1.0.0.apk) ([Releases Page](https://github.com/nigamroy/Gemini-Sprint-4-Hackathon/releases/latest))
 
 **Prop your phone on the bedroom floor. Follow Coach Mira in your mother tongue. Send your doctor a `≤12 KB` WhatsApp report — with zero video ever recorded or uploaded.**
 
